@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profesor de Inglés ESL - Portfolio</title>
+    <!-- Incluyendo Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'off-white': '#f8f9fa',
+                        'navy-blue': '#1e3a8a',
+                        'mustard-yellow': '#fbbf24',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Importando fuente Inter de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-off-white text-gray-800 antialiased selection:bg-mustard-yellow selection:text-navy-blue">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 bg-off-white/90 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo / Nombre -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-2xl font-bold text-navy-blue tracking-tight">ProfeESL</a>
+                </div>
+                <!-- Menú Desktop -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-gray-600 hover:text-navy-blue transition-colors font-medium">Sobre Mí</a>
+                    <a href="#services" class="text-gray-600 hover:text-navy-blue transition-colors font-medium">Servicios</a>
+                    <a href="#portfolio" class="text-gray-600 hover:text-navy-blue transition-colors font-medium">Recursos</a>
+                    <a href="#testimonials" class="text-gray-600 hover:text-navy-blue transition-colors font-medium">Testimonios</a>
+                    <a href="#contact" class="text-gray-600 hover:text-navy-blue transition-colors font-medium">Contacto</a>
+                </div>
+                <!-- Botón Menú Móvil -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-navy-blue focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-navy-blue hover:bg-gray-50">Sobre Mí</a>
+                <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-navy-blue hover:bg-gray-50">Servicios</a>
+                <a href="#portfolio" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-navy-blue hover:bg-gray-50">Recursos</a>
+                <a href="#testimonials" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-navy-blue hover:bg-gray-50">Testimonios</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-navy-blue hover:bg-gray-50">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sección Hero -->
+    <section id="hero" class="pt-32 pb-20 md:pt-48 md:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col md:flex-row items-center">
+        <div class="md:w-1/2 pr-0 md:pr-12 text-center md:text-left mb-12 md:mb-0">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-navy-blue leading-tight mb-6">
+                Domina el Inglés. <br> <span class="text-mustard-yellow">Abre Nuevas Puertas.</span>
+            </h1>
+            <p class="text-lg text-gray-600 mb-8 max-w-lg mx-auto md:mx-0">
+                Soy educador especializado en ESL. Te ayudo a ganar confianza y fluidez en inglés para impulsar tu carrera y tus viajes, con clases personalizadas a tu ritmo.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4">
+                <a href="#contact" class="inline-flex justify-center items-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-navy-blue bg-mustard-yellow hover:bg-yellow-500 transition-colors shadow-sm">
+                    Agenda una Clase de Prueba
+                </a>
+                <a href="#services" class="inline-flex justify-center items-center px-8 py-3 border-2 border-navy-blue text-base font-medium rounded-md text-navy-blue bg-transparent hover:bg-navy-blue hover:text-white transition-colors">
+                    Ver Programas
+                </a>
+            </div>
+        </div>
+        <div class="md:w-1/2 relative">
+            <!-- Imagen Hero de marcador de posición -->
+            <div class="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3] bg-gray-200">
+                <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Profesor enseñando online" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x600/1e3a8a/fbbf24?text=Educador+ESL'">
+                <!-- Decoración -->
+                <div class="absolute -bottom-6 -left-6 w-24 h-24 bg-mustard-yellow rounded-full mix-blend-multiply filter blur-xl opacity-70"></div>
+                <div class="absolute -top-6 -right-6 w-32 h-32 bg-navy-blue rounded-full mix-blend-multiply filter blur-xl opacity-20"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Sobre Mí -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col-reverse lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Retrato del educador" class="rounded-lg shadow-lg w-full max-w-md mx-auto" onerror="this.src='https://placehold.co/600x800/eeeeee/1e3a8a?text=Foto+Perfil'">
+                </div>
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl font-bold text-navy-blue mb-2">Sobre Mí</h2>
+                    <div class="w-16 h-1 bg-mustard-yellow mb-8"></div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        ¡Hola! Soy [Tu Nombre], un apasionado educador de inglés como segunda lengua con más de 10 años de experiencia. Mi objetivo es hacer que el aprendizaje del inglés sea accesible, dinámico y, sobre todo, efectivo para la vida real.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Creo firmemente que cada estudiante es único, por lo que diseño mis metodologías basándome en tus intereses y objetivos específicos, ya sea para aprobar un examen internacional, mejorar tus habilidades de negocios o simplemente poder comunicarte fluidamente en tus próximos viajes.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="text-4xl font-bold text-mustard-yellow mb-1">10+</h4>
+                            <p class="text-sm text-gray-500 font-medium">Años de Experiencia</p>
+                        </div>
+                        <div>
+                            <h4 class="text-4xl font-bold text-mustard-yellow mb-1">500+</h4>
+                            <p class="text-sm text-gray-500 font-medium">Alumnos Satisfechos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Servicios (3 Tarjetas) -->
+    <section id="services" class="py-24 bg-off-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-navy-blue mb-2">Mis Programas</h2>
+                <div class="w-16 h-1 bg-mustard-yellow mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Soluciones de aprendizaje a medida para alcanzar tus metas específicas con el idioma.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Tarjeta 1 -->
+                <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 p-8 group">
+                    <div class="w-14 h-14 bg-blue-50 text-navy-blue rounded-lg flex items-center justify-center mb-6 group-hover:bg-navy-blue group-hover:text-white transition-colors">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Inglés General</h3>
+                    <p class="text-gray-600 mb-6 line-clamp-3">Desarrolla tus habilidades de lectura, escritura, escucha y habla para el uso diario. Ideal para quienes buscan fluidez general.</p>
+                    <a href="#contact" class="text-navy-blue font-semibold hover:text-mustard-yellow inline-flex items-center transition-colors">
+                        Saber más
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </a>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 p-8 group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-mustard-yellow text-navy-blue text-xs font-bold px-3 py-1 rounded-bl-lg">POPULAR</div>
+                    <div class="w-14 h-14 bg-blue-50 text-navy-blue rounded-lg flex items-center justify-center mb-6 group-hover:bg-navy-blue group-hover:text-white transition-colors">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Inglés de Negocios</h3>
+                    <p class="text-gray-600 mb-6 line-clamp-3">Comunícate con confianza en el entorno profesional. Presentaciones, emails, negociaciones y vocabulario corporativo.</p>
+                    <a href="#contact" class="text-navy-blue font-semibold hover:text-mustard-yellow inline-flex items-center transition-colors">
+                        Saber más
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </a>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 p-8 group">
+                    <div class="w-14 h-14 bg-blue-50 text-navy-blue rounded-lg flex items-center justify-center mb-6 group-hover:bg-navy-blue group-hover:text-white transition-colors">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Preparación de Exámenes</h3>
+                    <p class="text-gray-600 mb-6 line-clamp-3">Estrategias y práctica intensiva para superar con éxito exámenes como TOEFL, IELTS o certificaciones de Cambridge.</p>
+                    <a href="#contact" class="text-navy-blue font-semibold hover:text-mustard-yellow inline-flex items-center transition-colors">
+                        Saber más
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Portafolio / Recursos -->
+    <section id="portfolio" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-navy-blue mb-2">Recursos y Materiales</h2>
+                <div class="w-16 h-1 bg-mustard-yellow mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Un vistazo a los materiales didácticos que utilizo y creo para facilitar tu aprendizaje.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Item Portfolio 1 -->
+                <div class="group relative rounded-xl overflow-hidden shadow-sm bg-gray-100 aspect-video cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Worksheets" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onerror="this.src='https://placehold.co/600x400/eeeeee/1e3a8a?text=Guías+PDF'">
+                    <div class="absolute inset-0 bg-navy-blue bg-opacity-80 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <h4 class="text-white text-xl font-bold mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Guías de Gramática PDF</h4>
+                        <p class="text-mustard-yellow text-sm">Material Descargable</p>
+                    </div>
+                </div>
+                <!-- Item Portfolio 2 -->
+                <div class="group relative rounded-xl overflow-hidden shadow-sm bg-gray-100 aspect-video cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Online class" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onerror="this.src='https://placehold.co/600x400/eeeeee/1e3a8a?text=Clases+Interactivas'">
+                    <div class="absolute inset-0 bg-navy-blue bg-opacity-80 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <h4 class="text-white text-xl font-bold mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Pizarras Interactivas</h4>
+                        <p class="text-mustard-yellow text-sm">Clases Dinámicas</p>
+                    </div>
+                </div>
+                <!-- Item Portfolio 3 -->
+                <div class="group relative rounded-xl overflow-hidden shadow-sm bg-gray-100 aspect-video cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Study Group" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onerror="this.src='https://placehold.co/600x400/eeeeee/1e3a8a?text=Club+Conversación'">
+                    <div class="absolute inset-0 bg-navy-blue bg-opacity-80 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <h4 class="text-white text-xl font-bold mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Club de Conversación</h4>
+                        <p class="text-mustard-yellow text-sm">Práctica Real</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="text-navy-blue border-b-2 border-mustard-yellow font-medium pb-1 hover:text-mustard-yellow transition-colors">Ver blog de recursos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Testimonios -->
+    <section id="testimonials" class="py-24 bg-navy-blue text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-2">Lo que dicen mis estudiantes</h2>
+                <div class="w-16 h-1 bg-mustard-yellow mx-auto mb-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto">
+                <!-- Testimonio 1 -->
+                <div class="bg-white/10 p-8 rounded-2xl backdrop-blur-sm border border-white/20">
+                    <svg class="w-10 h-10 text-mustard-yellow mb-4 opacity-50" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" /></svg>
+                    <p class="text-gray-300 italic mb-6 leading-relaxed">
+                        "Las clases son increíbles. Logré superar mi miedo a hablar en público en inglés gracias a la paciencia y las estrategias prácticas del profesor. ¡Totalmente recomendado para profesionales!"
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gray-400 rounded-full mr-4 flex-shrink-0 overflow-hidden">
+                             <img src="https://i.pravatar.cc/150?img=32" alt="Avatar" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-white">María González</h5>
+                            <p class="text-sm text-mustard-yellow">Marketing Manager</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonio 2 -->
+                <div class="bg-white/10 p-8 rounded-2xl backdrop-blur-sm border border-white/20">
+                    <svg class="w-10 h-10 text-mustard-yellow mb-4 opacity-50" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" /></svg>
+                    <p class="text-gray-300 italic mb-6 leading-relaxed">
+                        "Necesitaba prepararme para el IELTS en poco tiempo y el enfoque directo a los resultados me ayudó a conseguir la puntuación que necesitaba para mi maestría en el extranjero."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gray-400 rounded-full mr-4 flex-shrink-0 overflow-hidden">
+                             <img src="https://i.pravatar.cc/150?img=11" alt="Avatar" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-white">Carlos Rivera</h5>
+                            <p class="text-sm text-mustard-yellow">Estudiante Universitario</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section id="contact" class="py-24 bg-off-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden max-w-4xl mx-auto flex flex-col md:flex-row border border-gray-100">
+                <!-- Info de Contacto -->
+                <div class="md:w-2/5 bg-navy-blue text-white p-10 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-2">Comencemos</h3>
+                        <p class="text-blue-200 mb-8 font-light">Completa el formulario o contáctame directamente por estos medios.</p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <svg class="w-6 h-6 text-mustard-yellow mt-1 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                <div>
+                                    <p class="text-sm text-blue-200">Email</p>
+                                    <p class="font-medium">hola@profeesl.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <svg class="w-6 h-6 text-mustard-yellow mt-1 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                                <div>
+                                    <p class="text-sm text-blue-200">Teléfono / WhatsApp</p>
+                                    <p class="font-medium">+1 (555) 123-4567</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <svg class="w-6 h-6 text-mustard-yellow mt-1 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                                <div>
+                                    <p class="text-sm text-blue-200">Ubicación</p>
+                                    <p class="font-medium">Clases 100% Online</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario -->
+                <div class="md:w-3/5 p-10">
+                    <form action="#" method="POST" class="space-y-6" id="contactForm">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nombre Completo</label>
+                            <input type="text" id="name" name="name" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-navy-blue focus:border-navy-blue transition-colors outline-none" placeholder="Tu nombre" required>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Correo Electrónico</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-navy-blue focus:border-navy-blue transition-colors outline-none" placeholder="tu@email.com" required>
+                        </div>
+                        <div>
+                            <label for="interest" class="block text-sm font-medium text-gray-700 mb-1">Me interesa...</label>
+                            <select id="interest" name="interest" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-navy-blue focus:border-navy-blue transition-colors outline-none bg-white">
+                                <option value="general">Inglés General</option>
+                                <option value="business">Inglés de Negocios</option>
+                                <option value="exams">Preparación de Exámenes</option>
+                                <option value="other">Otro</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Mensaje (Opcional)</label>
+                            <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-navy-blue focus:border-navy-blue transition-colors outline-none resize-none" placeholder="Cuéntame un poco sobre tus metas con el inglés..."></textarea>
+                        </div>
+                        <div>
+                            <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-base font-medium text-navy-blue bg-mustard-yellow hover:bg-yellow-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-mustard-yellow transition-colors">
+                                Enviar Mensaje
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12 text-center border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-bold text-white mb-4">ProfeESL</h2>
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                    <span class="sr-only">LinkedIn</span>
+                    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                    <span class="sr-only">Instagram</span>
+                    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+            </div>
+            <p class="text-sm">&copy; 2026 ProfeESL. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts funcionales -->
+    <script>
+        // Lógica para el menú móvil
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Cerrar menú móvil al hacer clic en un enlace
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Prevención del envío real del formulario para demo
+        const form = document.getElementById('contactForm');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Creamos un mensaje de éxito simple visualmente
+            const btn = form.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            
+            btn.innerText = '¡Mensaje Enviado!';
+            btn.classList.replace('bg-mustard-yellow', 'bg-green-500');
+            btn.classList.replace('text-navy-blue', 'text-white');
+            btn.classList.replace('hover:bg-yellow-500', 'hover:bg-green-600');
+            
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.classList.replace('bg-green-500', 'bg-mustard-yellow');
+                btn.classList.replace('text-white', 'text-navy-blue');
+                btn.classList.replace('hover:bg-green-600', 'hover:bg-yellow-500');
+                form.reset();
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
